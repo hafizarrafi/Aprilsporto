@@ -99,6 +99,7 @@ const navigateTo = (id: string) => {
 };
 
 let observer: IntersectionObserver | null = null;
+let revealObserver: IntersectionObserver | null = null;
 
 onMounted(() => {
     const savedLang = localStorage.getItem('aprilsporto_lang');
@@ -125,11 +126,28 @@ onMounted(() => {
         const el = document.getElementById(id);
         if (el) observer?.observe(el);
     });
+
+    revealObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver?.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -36px 0px' },
+    );
+
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+        revealObserver?.observe(el);
+    });
 });
 
 onBeforeUnmount(() => {
     window.removeEventListener('keydown', handleKeydown);
     observer?.disconnect();
+    revealObserver?.disconnect();
 });
 </script>
 
@@ -235,27 +253,29 @@ onBeforeUnmount(() => {
             </div>
 
             <!-- Mobile Nav Dropdown -->
-            <div
-                v-if="mobileNavOpen"
-                class="border-t border-black/[0.08] bg-white px-5 py-3 lg:hidden dark:border-white/[0.1] dark:bg-[#161618]"
-            >
-                <div class="flex flex-wrap gap-2">
-                    <button
-                        v-for="item in navItems"
-                        :key="item.id"
-                        type="button"
-                        class="rounded-lg px-3 py-1.5 text-[12px] font-medium transition"
-                        :class="
-                            activeSection === item.id
-                                ? 'bg-[#0071e3] text-white dark:bg-[#0a84ff]'
-                                : 'bg-[#f5f5f7] text-[#1d1d1f] dark:bg-[#1c1c1e] dark:text-[#f5f5f7]'
-                        "
-                        @click="navigateTo(item.id)"
-                    >
-                        {{ item.label }}
-                    </button>
+            <Transition name="dropdown">
+                <div
+                    v-if="mobileNavOpen"
+                    class="border-t border-black/[0.08] bg-white px-5 py-3 lg:hidden dark:border-white/[0.1] dark:bg-[#161618]"
+                >
+                    <div class="flex flex-wrap gap-2">
+                        <button
+                            v-for="item in navItems"
+                            :key="item.id"
+                            type="button"
+                            class="rounded-lg px-3 py-1.5 text-[12px] font-medium transition active:scale-[0.98]"
+                            :class="
+                                activeSection === item.id
+                                    ? 'bg-[#0071e3] text-white dark:bg-[#0a84ff]'
+                                    : 'bg-[#f5f5f7] text-[#1d1d1f] dark:bg-[#1c1c1e] dark:text-[#f5f5f7]'
+                            "
+                            @click="navigateTo(item.id)"
+                        >
+                            {{ item.label }}
+                        </button>
+                    </div>
                 </div>
-            </div>
+            </Transition>
         </header>
 
         <!-- Centered Editorial Canvas -->
@@ -264,7 +284,7 @@ onBeforeUnmount(() => {
                 <!-- 1. HERO / OVERVIEW -->
                 <section id="overview" class="scroll-mt-20">
                     <div class="grid items-center gap-10 lg:grid-cols-[1.25fr_0.85fr]">
-                        <div>
+                        <div data-reveal class="reveal">
                             <h1 class="text-3xl font-bold tracking-[-0.025em] text-[#1d1d1f] sm:text-[44px] sm:leading-[1.1] dark:text-white">
                                 {{ PORTFOLIO_META.name }}, {{ PORTFOLIO_META.degree }}
                             </h1>
@@ -302,14 +322,17 @@ onBeforeUnmount(() => {
                         </div>
 
                         <!-- Clean Unobstructed Portrait Frame -->
-                        <div class="mx-auto w-full max-w-[320px]">
+                        <div data-reveal class="reveal-pop reveal-delay-1 mx-auto w-full max-w-[320px]">
                             <div class="overflow-hidden rounded-xl border border-black/[0.08] bg-[#f5f5f7] dark:border-white/[0.1] dark:bg-[#1c1c1e]">
                                 <div class="aspect-[4/5] w-full overflow-hidden">
-                                    <img
-                                        :src="heroPhotoSrc"
-                                        :alt="PORTFOLIO_META.fullName"
-                                        class="h-full w-full object-cover object-top"
-                                    />
+                                    <Transition name="photo-fade" mode="out-in">
+                                        <img
+                                            :key="heroPhotoSrc"
+                                            :src="heroPhotoSrc"
+                                            :alt="PORTFOLIO_META.fullName"
+                                            class="h-full w-full object-cover object-top"
+                                        />
+                                    </Transition>
                                 </div>
                             </div>
                             <div class="no-print mt-3 flex items-center justify-between text-[12px] text-[#6e6e73] dark:text-[#98989d]">
@@ -346,7 +369,12 @@ onBeforeUnmount(() => {
 
                     <!-- Flat Hairline Specification Strip -->
                     <div class="mt-12 grid grid-cols-2 gap-6 border-y border-black/[0.08] py-6 sm:grid-cols-4 dark:border-white/[0.1]">
-                        <div v-for="kpi in t.kpis" :key="kpi.label">
+                        <div
+                            v-for="(kpi, idx) in t.kpis"
+                            :key="kpi.label"
+                            data-reveal
+                            :class="`reveal reveal-delay-${idx + 1}`"
+                        >
                             <div class="tabular-nums text-[20px] font-bold tracking-tight text-[#1d1d1f] dark:text-white">
                                 {{ kpi.value }}
                             </div>
@@ -362,7 +390,7 @@ onBeforeUnmount(() => {
 
                 <!-- 2. CORE COMPETENCIES (Hierarchical Split) -->
                 <section id="competencies" class="scroll-mt-20">
-                    <div class="mb-8 max-w-2xl">
+                    <div data-reveal class="reveal mb-8 max-w-2xl">
                         <h2 class="text-2xl font-bold tracking-[-0.02em] sm:text-[32px]">
                             {{ t.competenciesSection.title }}
                         </h2>
@@ -374,8 +402,10 @@ onBeforeUnmount(() => {
                     <!-- Primary Industrial Pillars -->
                     <div class="grid gap-5 sm:grid-cols-2">
                         <article
-                            v-for="comp in primaryCompetencies"
+                            v-for="(comp, idx) in primaryCompetencies"
                             :key="comp.id"
+                            data-reveal
+                            :class="`reveal-pop reveal-delay-${idx + 1}`"
                             class="rounded-xl border border-black/[0.08] bg-[#f5f5f7] p-6 dark:border-white/[0.1] dark:bg-[#1c1c1e]"
                         >
                             <div class="text-[12px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">{{ comp.tag }}</div>
@@ -398,7 +428,12 @@ onBeforeUnmount(() => {
 
                     <!-- Supporting Pillars (Flat Hairline Specification Rows) -->
                     <div class="mt-8 grid gap-8 border-t border-black/[0.08] pt-8 sm:grid-cols-2 dark:border-white/[0.1]">
-                        <div v-for="comp in secondaryCompetencies" :key="comp.id">
+                        <div
+                            v-for="(comp, idx) in secondaryCompetencies"
+                            :key="comp.id"
+                            data-reveal
+                            :class="`reveal reveal-delay-${idx + 1}`"
+                        >
                             <div class="text-[12px] font-semibold text-[#6e6e73] dark:text-[#98989d]">{{ comp.tag }}</div>
                             <h3 class="mt-1 text-[16px] font-semibold tracking-tight">{{ comp.title }}</h3>
                             <p class="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#a1a1a6]">{{ comp.desc }}</p>
@@ -411,7 +446,7 @@ onBeforeUnmount(() => {
 
                 <!-- 3. EXPERIENCE (Editorial Vertical List) -->
                 <section id="experience" class="scroll-mt-20">
-                    <div class="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                    <div data-reveal class="reveal mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                         <div class="max-w-xl">
                             <h2 class="text-2xl font-bold tracking-[-0.02em] sm:text-[32px]">
                                 {{ t.experienceSection.title }}
@@ -483,7 +518,7 @@ onBeforeUnmount(() => {
 
                 <!-- 4. FEATURED RESEARCH (Solid Surface, Flat 4-Step Strip) -->
                 <section id="research" class="scroll-mt-20">
-                    <div class="rounded-xl border border-black/[0.08] bg-[#f5f5f7] p-7 sm:p-9 dark:border-white/[0.1] dark:bg-[#1c1c1e]">
+                    <div data-reveal class="reveal-pop rounded-xl border border-black/[0.08] bg-[#f5f5f7] p-7 sm:p-9 dark:border-white/[0.1] dark:bg-[#1c1c1e]">
                         <div class="text-[12px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
                             {{ t.researchSection.eyebrow }}
                         </div>
@@ -514,7 +549,7 @@ onBeforeUnmount(() => {
 
                 <!-- 5. EDUCATION & GRADUATION GALLERY -->
                 <section id="education" class="scroll-mt-20">
-                    <div class="mb-7">
+                    <div data-reveal class="reveal mb-7">
                         <h2 class="text-2xl font-bold tracking-[-0.02em] sm:text-[32px]">
                             {{ t.educationSection.title }}
                         </h2>
@@ -585,7 +620,7 @@ onBeforeUnmount(() => {
 
                 <!-- 6. LEADERSHIP & AWARDS (Typographic 2-Col List) -->
                 <section id="leadership" class="scroll-mt-20">
-                    <div class="mb-7">
+                    <div data-reveal class="reveal mb-7">
                         <h2 class="text-2xl font-bold tracking-[-0.02em] sm:text-[32px]">
                             {{ t.leadershipSection.title }}
                         </h2>
@@ -604,7 +639,7 @@ onBeforeUnmount(() => {
                 </section>
 
                 <!-- 7. CONTACT -->
-                <section id="contact" class="scroll-mt-20 border-t border-black/[0.08] pt-12 pb-6 dark:border-white/[0.1]">
+                <section id="contact" data-reveal class="reveal scroll-mt-20 border-t border-black/[0.08] pt-12 pb-6 dark:border-white/[0.1]">
                     <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
                         <div>
                             <h2 class="text-2xl font-bold tracking-[-0.02em] sm:text-[30px]">
@@ -692,14 +727,15 @@ onBeforeUnmount(() => {
         </main>
 
         <!-- Experience Detail Modal (Glass surface #2) -->
-        <div
-            v-if="selectedExperience"
-            class="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-            @click.self="selectedExperience = null"
-        >
-            <div class="relative max-h-[86vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-black/[0.1] bg-white p-6 shadow-2xl sm:p-8 dark:border-white/[0.14] dark:bg-[#1c1c1e]">
+        <Transition name="sheet">
+            <div
+                v-if="selectedExperience"
+                class="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+                role="dialog"
+                aria-modal="true"
+                @click.self="selectedExperience = null"
+            >
+                <div class="sheet-panel relative max-h-[86vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-black/[0.1] bg-white p-6 shadow-2xl sm:p-8 dark:border-white/[0.14] dark:bg-[#1c1c1e]">
                 <button
                     type="button"
                     aria-label="Close modal"
@@ -759,16 +795,18 @@ onBeforeUnmount(() => {
                 </div>
             </div>
         </div>
+        </Transition>
 
         <!-- Clean Lightbox for Graduation Photos -->
-        <div
-            v-if="selectedPhoto"
-            class="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-            @click.self="selectedPhoto = null"
-        >
-            <div class="relative w-full max-w-3xl overflow-hidden rounded-xl border border-white/15 bg-[#1c1c1e] text-white shadow-2xl">
+        <Transition name="sheet">
+            <div
+                v-if="selectedPhoto"
+                class="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+                role="dialog"
+                aria-modal="true"
+                @click.self="selectedPhoto = null"
+            >
+                <div class="sheet-panel relative w-full max-w-3xl overflow-hidden rounded-xl border border-white/15 bg-[#1c1c1e] text-white shadow-2xl">
                 <div class="flex items-center justify-between border-b border-white/10 px-4 py-3">
                     <span class="text-[13px] font-semibold">{{ selectedPhoto.title }}</span>
                     <button
@@ -788,5 +826,6 @@ onBeforeUnmount(() => {
                 </div>
             </div>
         </div>
+        </Transition>
     </div>
 </template>
