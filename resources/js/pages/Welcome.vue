@@ -577,6 +577,8 @@ onBeforeUnmount(() => {
                                 <img
                                     src="/images/thesis/map-abundance.jpg"
                                     :alt="lang === 'id' ? 'Peta Distribusi Kelimpahan Mikroplastik Kec. Pakal' : 'Microplastic Abundance Distribution Map — Pakal District'"
+                                    loading="lazy"
+                                    decoding="async"
                                     class="aspect-[4/3] w-full object-contain transition duration-500 group-hover:scale-[1.02]"
                                 />
                                 <div class="border-t border-black/[0.08] bg-white px-4 py-2.5 text-[12px] font-medium text-[#424245] dark:border-white/[0.1] dark:bg-[#2c2c2e] dark:text-[#d2d2d7]">

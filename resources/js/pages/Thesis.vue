@@ -108,7 +108,7 @@ onBeforeUnmount(() => {
 
     <div class="font-apple min-h-screen bg-white text-[#1d1d1f] antialiased selection:bg-[#0071e3]/15 selection:text-[#0071e3] dark:bg-black dark:text-[#f5f5f7] dark:selection:bg-[#0a84ff]/25">
         <!-- Sticky 52px Topbar -->
-        <header class="no-print sticky top-0 z-40 border-b border-black/[0.08] bg-white/85 backdrop-blur-xl dark:border-white/[0.1] dark:bg-black/80">
+        <header class="no-print sticky top-0 z-40 border-b border-black/[0.08] bg-white/85 backdrop-blur-md dark:border-white/[0.1] dark:bg-black/80">
             <div class="mx-auto flex h-[52px] max-w-[980px] items-center justify-between gap-4 px-5 sm:px-8">
                 <Link
                     href="/"
@@ -369,6 +369,8 @@ onBeforeUnmount(() => {
                         <img
                             :src="t.maps[0].src"
                             :alt="t.maps[0].title"
+                            loading="lazy"
+                            decoding="async"
                             class="aspect-[16/10] w-full object-contain transition duration-500 group-hover:scale-[1.01]"
                         />
                     </div>
@@ -393,6 +395,8 @@ onBeforeUnmount(() => {
                             <img
                                 :src="mapItem.src"
                                 :alt="mapItem.title"
+                                loading="lazy"
+                                decoding="async"
                                 class="aspect-[4/3] w-full object-contain transition duration-500 group-hover:scale-[1.02]"
                             />
                         </div>
@@ -427,6 +431,8 @@ onBeforeUnmount(() => {
                             <img
                                 :src="photo.src"
                                 :alt="photo.title"
+                                loading="lazy"
+                                decoding="async"
                                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                             />
                         </div>
@@ -453,6 +459,8 @@ onBeforeUnmount(() => {
                             <img
                                 :src="photo.src"
                                 :alt="photo.title"
+                                loading="lazy"
+                                decoding="async"
                                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                             />
                         </div>
