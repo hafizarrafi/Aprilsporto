@@ -466,12 +466,12 @@ onBeforeUnmount(() => {
                             </p>
                         </div>
 
-                        <div class="no-print liquid-glass-pill inline-flex flex-wrap gap-1 rounded-full p-1">
+                        <div class="no-print liquid-glass-pill inline-flex max-w-full shrink-0 flex-nowrap items-center gap-1 overflow-x-auto rounded-full p-1">
                             <button
                                 v-for="(label, key) in t.experienceSection.filters"
                                 :key="key"
                                 type="button"
-                                class="rounded-full px-3 py-1.5 text-[12px] font-semibold transition"
+                                class="rounded-full px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap transition"
                                 :class="
                                     activeFilter === key
                                         ? 'liquid-glass-active'
