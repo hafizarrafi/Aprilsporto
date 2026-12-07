@@ -470,7 +470,7 @@ export const PORTFOLIO_CONTENT: Record<Lang, PortfolioLocale> = {
             liLabel: 'LinkedIn',
             liBtn: 'Kunjungi Profil LinkedIn',
             locLabel: 'Domisili',
-            // footerNote: 'Portofolio Profesional K3 (HSE) & Quality Assurance.',
+            footerNote: 'Portofolio Profesional K3 (HSE) & Quality Assurance.',
         },
     },
 

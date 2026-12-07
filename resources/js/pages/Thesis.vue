@@ -107,9 +107,10 @@ onBeforeUnmount(() => {
     <Head :title="`${t.nav.overview} — Aprilia Dwi Nadiana, S.Tr.Kes`" />
 
     <div class="font-apple min-h-screen bg-white text-[#1d1d1f] antialiased selection:bg-[#0071e3]/15 selection:text-[#0071e3] dark:bg-black dark:text-[#f5f5f7] dark:selection:bg-[#0a84ff]/25">
-        <!-- Sticky 52px Topbar -->
-        <header class="no-print sticky top-0 z-40 border-b border-black/[0.08] bg-white/85 backdrop-blur-md dark:border-white/[0.1] dark:bg-black/80">
-            <div class="mx-auto flex h-[52px] max-w-[980px] items-center justify-between gap-4 px-5 sm:px-8">
+        <!-- Floating 52px Apple Liquid Glass Topbar -->
+        <div class="no-print sticky top-3 z-40 mx-auto max-w-[980px] px-4 sm:px-6">
+            <header class="liquid-glass rounded-2xl">
+                <div class="flex h-[52px] items-center justify-between gap-4 px-4 sm:px-5">
                 <Link
                     href="/"
                     class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[13px] font-semibold text-[#0071e3] transition hover:opacity-80 dark:text-[#0a84ff]"
@@ -130,19 +131,19 @@ onBeforeUnmount(() => {
                 </nav>
 
                 <div class="flex shrink-0 items-center gap-2">
-                    <div class="inline-flex rounded-lg bg-[#f5f5f7] p-0.5 text-[11px] font-semibold dark:bg-[#1c1c1e]">
+                    <div class="liquid-glass-pill inline-flex rounded-full p-0.5 text-[11px] font-semibold">
                         <button
                             type="button"
-                            class="rounded-md px-2 py-1 transition"
-                            :class="lang === 'id' ? 'bg-white text-[#1d1d1f] shadow-xs dark:bg-[#3a3a3c] dark:text-white' : 'text-[#6e6e73] dark:text-[#98989d]'"
+                            class="rounded-full px-2.5 py-1 transition"
+                            :class="lang === 'id' ? 'liquid-glass-active' : 'text-[#6e6e73] dark:text-[#98989d]'"
                             @click="setLang('id')"
                         >
                             ID
                         </button>
                         <button
                             type="button"
-                            class="rounded-md px-2 py-1 transition"
-                            :class="lang === 'en' ? 'bg-white text-[#1d1d1f] shadow-xs dark:bg-[#3a3a3c] dark:text-white' : 'text-[#6e6e73] dark:text-[#98989d]'"
+                            class="rounded-full px-2.5 py-1 transition"
+                            :class="lang === 'en' ? 'liquid-glass-active' : 'text-[#6e6e73] dark:text-[#98989d]'"
                             @click="setLang('en')"
                         >
                             EN
@@ -168,8 +169,9 @@ onBeforeUnmount(() => {
                         <span>PDF</span>
                     </button>
                 </div>
-            </div>
-        </header>
+                </div>
+            </header>
+        </div>
 
         <main class="mx-auto max-w-[980px] space-y-20 px-5 py-12 sm:px-8 sm:py-16">
             <!-- 1. HERO & EXECUTIVE OUTLINE -->

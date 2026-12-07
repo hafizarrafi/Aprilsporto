@@ -162,11 +162,10 @@ onBeforeUnmount(() => {
     <Head :title="t.pageTitle" />
 
     <div class="font-apple min-h-screen bg-white text-[#1d1d1f] selection:bg-[#0071e3]/20 dark:bg-[#000000] dark:text-[#f5f5f7]">
-        <!-- Sticky 52px Apple HIG Topbar (Glass surface #1) -->
-        <header
-            class="no-print sticky top-0 z-40 h-[52px] border-b border-black/[0.08] bg-white/85 backdrop-blur-xl dark:border-white/[0.1] dark:bg-[#161618]/85"
-        >
-            <div class="mx-auto flex h-full max-w-[1040px] items-center justify-between gap-4 px-5 sm:px-8">
+        <!-- Floating 52px Apple Liquid Glass Topbar -->
+        <div class="no-print sticky top-3 z-40 mx-auto max-w-[1040px] px-4 sm:px-6">
+            <header class="liquid-glass rounded-2xl">
+                <div class="flex h-[52px] items-center justify-between gap-4 px-4 sm:px-5">
                 <div class="flex shrink-0 items-center gap-3">
                     <button
                         type="button"
@@ -180,6 +179,7 @@ onBeforeUnmount(() => {
                         <img
                             :src="PORTFOLIO_META.photos.formal"
                             :alt="PORTFOLIO_META.fullName"
+                            decoding="async"
                             class="h-7 w-7 shrink-0 rounded-full border border-black/10 object-cover object-top dark:border-white/15"
                         />
                         <span class="text-[13px] font-semibold tracking-tight whitespace-nowrap">
@@ -208,16 +208,16 @@ onBeforeUnmount(() => {
 
                 <div class="flex shrink-0 items-center gap-2">
                     <div
-                        class="inline-flex rounded-lg bg-black/[0.05] p-0.5 dark:bg-white/[0.08]"
+                        class="liquid-glass-pill inline-flex rounded-full p-0.5"
                         role="group"
                         aria-label="Language switch"
                     >
                         <button
                             type="button"
-                            class="rounded-md px-2.5 py-1 text-[12px] font-semibold transition"
+                            class="rounded-full px-2.5 py-1 text-[12px] font-semibold transition"
                             :class="
                                 lang === 'id'
-                                    ? 'bg-white text-[#1d1d1f] shadow-xs dark:bg-[#3a3a3c] dark:text-white'
+                                    ? 'liquid-glass-active'
                                     : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#98989d] dark:hover:text-white'
                             "
                             @click="setLang('id')"
@@ -226,10 +226,10 @@ onBeforeUnmount(() => {
                         </button>
                         <button
                             type="button"
-                            class="rounded-md px-2.5 py-1 text-[12px] font-semibold transition"
+                            class="rounded-full px-2.5 py-1 text-[12px] font-semibold transition"
                             :class="
                                 lang === 'en'
-                                    ? 'bg-white text-[#1d1d1f] shadow-xs dark:bg-[#3a3a3c] dark:text-white'
+                                    ? 'liquid-glass-active'
                                     : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#98989d] dark:hover:text-white'
                             "
                             @click="setLang('en')"
@@ -263,7 +263,7 @@ onBeforeUnmount(() => {
             <Transition name="dropdown">
                 <div
                     v-if="mobileNavOpen"
-                    class="border-t border-black/[0.08] bg-white px-5 py-3 lg:hidden dark:border-white/[0.1] dark:bg-[#161618]"
+                    class="border-t border-black/[0.08] px-4 py-3 lg:hidden dark:border-white/[0.1]"
                 >
                     <div class="flex flex-wrap gap-2">
                         <button
@@ -283,7 +283,8 @@ onBeforeUnmount(() => {
                     </div>
                 </div>
             </Transition>
-        </header>
+            </header>
+        </div>
 
         <!-- Centered Editorial Canvas -->
         <main class="mx-auto max-w-[1040px] px-5 py-12 sm:px-8 lg:py-16">
@@ -337,6 +338,8 @@ onBeforeUnmount(() => {
                                             :key="heroPhotoSrc"
                                             :src="heroPhotoSrc"
                                             :alt="PORTFOLIO_META.fullName"
+                                            decoding="async"
+                                            fetchpriority="high"
                                             class="h-full w-full object-cover object-top"
                                         />
                                     </Transition>
@@ -344,13 +347,13 @@ onBeforeUnmount(() => {
                             </div>
                             <div class="no-print mt-3 flex items-center justify-between text-[12px] text-[#6e6e73] dark:text-[#98989d]">
                                 <span>{{ PORTFOLIO_META.location }}</span>
-                                <div class="inline-flex rounded-lg bg-black/[0.05] p-0.5 dark:bg-white/[0.08]">
+                                <div class="liquid-glass-pill inline-flex rounded-full p-0.5">
                                     <button
                                         type="button"
-                                        class="rounded-md px-2.5 py-0.5 text-[11px] font-semibold transition"
+                                        class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition"
                                         :class="
                                             photoMode === 'grad'
-                                                ? 'bg-white text-[#1d1d1f] shadow-xs dark:bg-[#3a3a3c] dark:text-white'
+                                                ? 'liquid-glass-active'
                                                 : 'text-[#6e6e73] dark:text-[#98989d]'
                                         "
                                         @click="photoMode = 'grad'"
@@ -359,10 +362,10 @@ onBeforeUnmount(() => {
                                     </button>
                                     <button
                                         type="button"
-                                        class="rounded-md px-2.5 py-0.5 text-[11px] font-semibold transition"
+                                        class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition"
                                         :class="
                                             photoMode === 'formal'
-                                                ? 'bg-white text-[#1d1d1f] shadow-xs dark:bg-[#3a3a3c] dark:text-white'
+                                                ? 'liquid-glass-active'
                                                 : 'text-[#6e6e73] dark:text-[#98989d]'
                                         "
                                         @click="photoMode = 'formal'"
@@ -463,15 +466,15 @@ onBeforeUnmount(() => {
                             </p>
                         </div>
 
-                        <div class="no-print inline-flex flex-wrap gap-1 rounded-lg bg-[#f5f5f7] p-1 dark:bg-[#1c1c1e]">
+                        <div class="no-print liquid-glass-pill inline-flex flex-wrap gap-1 rounded-full p-1">
                             <button
                                 v-for="(label, key) in t.experienceSection.filters"
                                 :key="key"
                                 type="button"
-                                class="rounded-md px-3 py-1.5 text-[12px] font-semibold transition"
+                                class="rounded-full px-3 py-1.5 text-[12px] font-semibold transition"
                                 :class="
                                     activeFilter === key
-                                        ? 'bg-white text-[#1d1d1f] shadow-xs dark:bg-[#3a3a3c] dark:text-white'
+                                        ? 'liquid-glass-active'
                                         : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#98989d] dark:hover:text-white'
                                 "
                                 @click="activeFilter = key as 'all' | ExperienceCategory"
