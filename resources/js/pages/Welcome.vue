@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import {
     Check,
     ChevronRight,
@@ -14,7 +14,7 @@ import {
     Sun,
     X,
 } from '@lucide/vue';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useAppearance } from '@/composables/useAppearance';
 import {
     PORTFOLIO_CONTENT,
@@ -27,7 +27,14 @@ import {
 
 const { resolvedAppearance, updateAppearance } = useAppearance();
 
-const lang = ref<Lang>('id');
+const lang = ref<Lang>(
+    typeof window !== 'undefined' && window.localStorage.getItem('aprilsporto-lang') === 'en' ? 'en' : 'id',
+);
+watch(lang, (next) => {
+    if (typeof window !== 'undefined') {
+        window.localStorage.setItem('aprilsporto-lang', next);
+    }
+});
 const photoMode = ref<'grad' | 'formal'>('grad');
 const activeFilter = ref<'all' | ExperienceCategory>('all');
 const mobileNavOpen = ref(false);
@@ -516,18 +523,67 @@ onBeforeUnmount(() => {
                     </div>
                 </section>
 
-                <!-- 4. FEATURED RESEARCH (Solid Surface, Flat 4-Step Strip) -->
+                <!-- 4. FEATURED RESEARCH (Solid Surface, Map Preview + Link to /research) -->
                 <section id="research" class="scroll-mt-20">
                     <div data-reveal class="reveal-pop rounded-xl border border-black/[0.08] bg-[#f5f5f7] p-7 sm:p-9 dark:border-white/[0.1] dark:bg-[#1c1c1e]">
-                        <div class="text-[12px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
-                            {{ t.researchSection.eyebrow }}
+                        <div class="grid items-center gap-8 lg:grid-cols-[1.2fr_0.9fr]">
+                            <div>
+                                <div class="text-[12px] font-semibold text-[#0071e3] dark:text-[#0a84ff]">
+                                    {{ t.researchSection.eyebrow }}
+                                </div>
+                                <h2 class="mt-2 text-2xl font-bold tracking-[-0.02em] sm:text-[28px]">
+                                    {{ t.researchSection.title }}
+                                </h2>
+                                <p class="mt-3 text-[15px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1a6]">
+                                    {{ t.researchSection.subtitle }}
+                                </p>
+
+                                <div class="mt-5 grid grid-cols-3 gap-4 border-y border-black/[0.08] py-4 dark:border-white/[0.1]">
+                                    <div>
+                                        <div class="tabular-nums text-[18px] font-bold">135,0</div>
+                                        <div class="text-[11.5px] text-[#6e6e73] dark:text-[#98989d]">
+                                            {{ lang === 'id' ? 'partikel/kg (Tepi Jalan)' : 'particles/kg (Roadside)' }}
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="tabular-nums text-[18px] font-bold">237</div>
+                                        <div class="text-[11.5px] text-[#6e6e73] dark:text-[#98989d]">
+                                            {{ lang === 'id' ? 'partikel / 24 titik' : 'particles / 24 points' }}
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="tabular-nums text-[18px] font-bold text-[#0071e3] dark:text-[#0a84ff]">p = 0,012</div>
+                                        <div class="text-[11.5px] text-[#6e6e73] dark:text-[#98989d]">
+                                            {{ lang === 'id' ? 'Kruskal–Wallis' : 'Kruskal–Wallis' }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="no-print mt-6">
+                                    <Link
+                                        href="/research"
+                                        class="inline-flex items-center gap-2 rounded-full bg-[#0071e3] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#0077ed] dark:bg-[#0a84ff] dark:hover:bg-[#1e8eff]"
+                                    >
+                                        <span>{{ lang === 'id' ? 'Lihat Ringkasan & Hasil Skripsi' : 'Explore Full Thesis & Results' }}</span>
+                                        <ChevronRight class="h-4 w-4" />
+                                    </Link>
+                                </div>
+                            </div>
+
+                            <Link
+                                href="/research"
+                                class="group block overflow-hidden rounded-xl border border-black/[0.08] bg-white transition hover:border-black/[0.2] dark:border-white/[0.1] dark:hover:border-white/[0.25]"
+                            >
+                                <img
+                                    src="/images/thesis/map-abundance.jpg"
+                                    :alt="lang === 'id' ? 'Peta Distribusi Kelimpahan Mikroplastik Kec. Pakal' : 'Microplastic Abundance Distribution Map — Pakal District'"
+                                    class="aspect-[4/3] w-full object-contain transition duration-500 group-hover:scale-[1.02]"
+                                />
+                                <div class="border-t border-black/[0.08] bg-white px-4 py-2.5 text-[12px] font-medium text-[#424245] dark:border-white/[0.1] dark:bg-[#2c2c2e] dark:text-[#d2d2d7]">
+                                    {{ lang === 'id' ? 'Peta Distribusi Kelimpahan Mikroplastik — Kec. Pakal' : 'Microplastic Abundance Map — Pakal District' }}
+                                </div>
+                            </Link>
                         </div>
-                        <h2 class="mt-2 text-2xl font-bold tracking-[-0.02em] sm:text-[28px]">
-                            {{ t.researchSection.title }}
-                        </h2>
-                        <p class="mt-3 max-w-3xl text-[15px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1a6]">
-                            {{ t.researchSection.subtitle }}
-                        </p>
 
                         <div class="mt-8 grid gap-6 border-t border-black/[0.08] pt-6 sm:grid-cols-2 lg:grid-cols-4 dark:border-white/[0.1]">
                             <div v-for="step in t.researchSection.steps" :key="step.num">
